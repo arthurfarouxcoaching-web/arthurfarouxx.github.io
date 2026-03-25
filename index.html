@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthur Faroux — Coaching Running en ligne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+/* ── COULEURS ── */
+:root {
+  --rouge: #d42b2b;
+  --rouge-hover: #b82222;
+  --noir: #111111;
+  --gris-fond: #f5f5f5;
+  --gris-bord: #e0e0e0;
+  --gris-texte: #555;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── SECTION HERO (noire) ── */
+.hero {
+  background: var(--noir);
+  color: #fff;
+  text-align: center;
+  padding: 72px 24px 64px;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rouge);
+  margin-bottom: 28px;
+}
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 10px; height: 10px;
+  background: var(--rouge);
+  flex-shrink: 0;
+}
+.hero h1 {
+  font-size: clamp(36px, 5.5vw, 58px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: #fff;
+}
+.hero h1 span { color: var(--rouge); }
+.hero-body {
+  font-size: 16px;
+  color: #b0b0b0;
+  max-width: 620px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+.hero-credits {
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+.hero-credits .rouge { color: var(--rouge); font-weight: 600; }
+.hero-credits .gris  { color: #777; }
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+.hero-cta a { color: #fff; transition: color .2s; }
+.hero-cta a:hover { color: var(--rouge); }
+.hero-cta .sep { color: #555; margin: 0 4px; }
+
+/* ── STATS STRIP (blanche) ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--gris-bord);
+}
+.stat {
+  padding: 28px 20px;
+  text-align: center;
+  border-right: 1px solid var(--gris-bord);
+}
+.stat:last-child { border-right: none; }
+.stat-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--rouge);
+  display: block;
+  margin-bottom: 6px;
+}
+.stat-lbl {
+  font-size: 13px;
+  color: var(--gris-texte);
+  line-height: 1.4;
+}
+
+/* ── SECTION STANDARD (blanche) ── */
+.section {
+  padding: 72px 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.section-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rouge);
+  display: block;
+  margin-bottom: 12px;
+}
+.section h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: #111;
+}
+.section-lead {
+  font-size: 16px;
+  color: var(--gris-texte);
+  max-width: 680px;
+  line-height: 1.7;
+  margin-bottom: 44px;
+}
+
+/* ── SECTION SOMBRE (noire) ── */
+.section-dark {
+  background: var(--noir);
+  color: #fff;
+}
+.section-dark .section {
+  max-width: 860px;
+}
+.section-dark .section-tag { color: var(--rouge); }
+.section-dark h2 { color: #fff; }
+.section-dark .section-lead { color: #b0b0b0; }
+
+/* ── CARDS 3 COL (pourquoi / méthode) ── */
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--gris-bord);
+}
+.section-dark .cards3 {
+  border-color: #333;
+}
+.card3 {
+  padding: 28px 24px;
+  border-right: 1px solid var(--gris-bord);
+}
+.section-dark .card3 { border-color: #333; }
+.card3:last-child { border-right: none; }
+.card3-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #111;
+}
+.section-dark .card3-title { color: #fff; }
+.card3-title::before {
+  content: '';
+  display: inline-block;
+  width: 10px; height: 10px;
+  background: var(--rouge);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.card3 p {
+  font-size: 14px;
+  color: var(--gris-texte);
+  line-height: 1.65;
+}
+.section-dark .card3 p { color: #b0b0b0; }
+
+/* ── OFFRE — CARTE PRIX ── */
+.offre-card {
+  border: 1px solid var(--gris-bord);
+  border-radius: 4px;
+  padding: 40px 40px 36px;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.offre-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rouge);
+  margin-bottom: 8px;
+}
+.offre-prix {
+  font-size: 72px;
+  font-weight: 900;
+  color: #111;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.offre-sous {
+  font-size: 14px;
+  color: var(--gris-texte);
+  margin-bottom: 32px;
+}
+.offre-liste {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--gris-bord);
+}
+.offre-liste li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--gris-bord);
+  align-items: flex-start;
+}
+.offre-liste li .check {
+  color: var(--rouge);
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.offre-liste li .txt strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 2px;
+}
+.offre-liste li .txt span {
+  font-size: 13px;
+  color: var(--gris-texte);
+}
+.btn-rouge {
+  display: block;
+  background: var(--rouge);
+  color: #fff;
+  padding: 18px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 3px;
+  transition: background .2s;
+  cursor: pointer;
+}
+.btn-rouge:hover { background: var(--rouge-hover); }
+
+/* ── POUR QUI ── */
+.profil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.profil-bloc {
+  border: 1px solid var(--gris-bord);
+  border-radius: 4px;
+  padding: 24px 24px;
+}
+.profil-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rouge);
+  margin-bottom: 18px;
+}
+.profil-tag::before {
+  content: '';
+  width: 10px; height: 10px;
+  background: var(--rouge);
+  flex-shrink: 0;
+}
+.profil-liste {
+  list-style: none;
+}
+.profil-liste li {
+  font-size: 14px;
+  color: #333;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.profil-liste li:last-child { border-bottom: none; }
+.profil-liste li::before { content: none; }
+
+/* ── PROCESSUS ── */
+.processus-liste { list-style: none; }
+.processus-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--gris-bord);
+}
+.processus-item:last-child { border-bottom: none; }
+.processus-num {
+  width: 36px; height: 36px;
+  background: var(--rouge);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.processus-txt strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 3px;
+}
+.processus-txt span {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+/* ── FAQ ── */
+.faq-liste { border-top: 1px solid var(--gris-bord); }
+.faq-item { border-bottom: 1px solid var(--gris-bord); }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 18px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  cursor: pointer;
+  display: block;
+  font-family: inherit;
+}
+.faq-r {
+  font-size: 14px;
+  color: var(--gris-texte);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease, padding .3s;
+}
+.faq-item.open .faq-r { max-height: 200px; padding-bottom: 18px; }
+
+/* ── CTA FINAL (rouge) ── */
+.cta-final {
+  background: var(--rouge);
+  color: #fff;
+  text-align: center;
+  padding: 60px 24px;
+}
+.cta-final h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: #fff;
+}
+.cta-final p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+  max-width: 560px;
+  margin: 0 auto 32px;
+  line-height: 1.65;
+}
+.btn-blanc {
+  display: inline-block;
+  background: #fff;
+  color: var(--rouge);
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 3px;
+  transition: background .2s, color .2s;
+}
+.btn-blanc:hover { background: #f0f0f0; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+  color: #999;
+  border-top: 1px solid var(--gris-bord);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat { border-bottom: 1px solid var(--gris-bord); }
+  .cards3 { grid-template-columns: 1fr; }
+  .card3 { border-right: none; border-bottom: 1px solid var(--gris-bord); }
+  .section-dark .card3 { border-bottom-color: #333; }
+  .card3:last-child { border-bottom: none; }
+  .profil-grid { grid-template-columns: 1fr; }
+  .offre-card { padding: 28px 20px; }
+  .offre-prix { font-size: 56px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Coaching Running en ligne</div>
+  <h1>Entraîne-toi avec <span>méthode.</span><br>Progresse vraiment.</h1>
+  <p class="hero-body">Tu cours régulièrement. Tu te donnes. Mais les chronos stagnent, tu sors des séances sans vraiment savoir ce que tu as travaillé, et tu as l'impression que tous les plans que tu trouves en ligne ne sont pas vraiment faits pour toi.</p>
+  <p class="hero-credits">
+    <span class="rouge">Diplômé STAPS</span>
+    <span class="gris"> · </span>
+    <span class="rouge">Athlète D2 NCAA aux États-Unis</span>
+    <span class="gris"> · Sciences du sport FR + US</span>
+  </p>
+  <div class="hero-cta">
+    <a href="https://docs.google.com/forms/d/1bgpFUURFAHVKRmAQ5pk2x2qj3TSJdJjPpANcdPfSIwU/viewform" target="_blank">→&nbsp;&nbsp;Rejoindre le programme</a>
+    <span class="sep">|</span>
+    <a href="#methode">→&nbsp;&nbsp;Voir la méthode</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-val">STAPS</span>
+    <span class="stat-lbl">Diplômé France carte pro coach</span>
+  </div>
+  <div class="stat">
+    <span class="stat-val">D2</span>
+    <span class="stat-lbl">Athlète NCAA aux États-Unis</span>
+  </div>
+  <div class="stat">
+    <span class="stat-val">100%</span>
+    <span class="stat-lbl">Personnalisé à ta réalité</span>
+  </div>
+  <div class="stat">
+    <span class="stat-val">119€</span>
+    <span class="stat-lbl">Par mois sans engagement</span>
+  </div>
+</div>
+
+<!-- POURQUOI ARTHUR FAROUX -->
+<div class="section">
+  <span class="section-tag">Pourquoi Arthur Faroux ?</span>
+  <h2>La théorie et la pratique. Les deux.</h2>
+  <p class="section-lead">La plupart des coachs running ont soit un diplôme, soit une expérience terrain. Rarement les deux.</p>
+  <div class="cards3">
+    <div class="card3">
+      <div class="card3-title">Diplômé STAPS en France</div>
+      <p>Formation universitaire en sciences du sport. Carte professionnelle d'éducateur sportif.</p>
+    </div>
+    <div class="card3">
+      <div class="card3-title">Athlète D2 NCAA aux États-Unis</div>
+      <p>Je m'entraîne et je performe à haut niveau. Ce que j'enseigne, je le vis.</p>
+    </div>
+    <div class="card3">
+      <div class="card3-title">Double cursus scientifique</div>
+      <p>Sciences du sport en France puis aux États-Unis. Le meilleur des deux approches.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LA MÉTHODE (fond noir) -->
+<div class="section-dark" id="methode">
+  <div class="section">
+    <span class="section-tag">La méthode</span>
+    <h2>Construis la base. Le reste suit.</h2>
+    <p class="section-lead">Tu t'entraînes depuis des mois, peut-être des années. Mais tu tournes en rond. La réponse, c'est la base. Plus elle est large, plus le pic peut monter haut.</p>
+    <div class="cards3">
+      <div class="card3">
+        <div class="card3-title">La Pyramide Aérobie</div>
+        <p>On construit d'abord un volume solide. Plus ton moteur aérobie est gros, plus tes séances spécifiques seront efficaces.</p>
+      </div>
+      <div class="card3">
+        <div class="card3-title">Travailler à l'intention</div>
+        <p>Je te donne une intention pour chaque séance : ce que tu dois ressentir, chercher, contrôler. Tu sais pourquoi tu cours.</p>
+      </div>
+      <div class="card3">
+        <div class="card3-title">Long terme et Régularité</div>
+        <p>Pas de pic artificiel. On construit semaine après semaine de manière durable, sans te blesser.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- L'OFFRE -->
+<div class="section" id="offre">
+  <span class="section-tag">L'offre</span>
+  <h2>Simple. Complet. Efficace.</h2>
+  <div class="offre-card">
+    <p class="offre-tag">Programme mensuel</p>
+    <div class="offre-prix">119€</div>
+    <p class="offre-sous">Sans engagement. Tu peux arrêter à tout moment.</p>
+    <ul class="offre-liste">
+      <li>
+        <span class="check">✓</span>
+        <span class="txt">
+          <strong>Plan d'entraînement 100% personnalisé</strong>
+          <span>Adapté à ton niveau, tes contraintes et ton objectif.</span>
+        </span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="txt">
+          <strong>Suivi WhatsApp illimité</strong>
+          <span>Questions, retours de séance, ajustements. Je réponds sous 24h.</span>
+        </span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="txt">
+          <strong>Appel mensuel 30 min</strong>
+          <span>On fait le point sur le mois, on ajuste la direction.</span>
+        </span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="txt">
+          <strong>Appel découverte offert</strong>
+          <span>20 min avant de démarrer pour s'assurer qu'on est alignés.</span>
+        </span>
+      </li>
+    </ul>
+    <a href="https://docs.google.com/forms/d/1bgpFUURFAHVKRmAQ5pk2x2qj3TSJdJjPpANcdPfSIwU/viewform" target="_blank" class="btn-rouge">→&nbsp;&nbsp;Je veux rejoindre le programme</a>
+  </div>
+</div>
+
+<!-- POUR QUI -->
+<div class="section">
+  <span class="section-tag">Pour qui ?</span>
+  <h2>Ce programme est fait pour toi si…</h2>
+  <div class="profil-grid">
+    <div class="profil-bloc">
+      <div class="profil-tag">OUI, C'EST POUR TOI</div>
+      <ul class="profil-liste">
+        <li>✅ Tu es prêt à t'entraîner 5x/sem</li>
+        <li>✅ Tu as une vision long terme</li>
+        <li>✅ Tu veux suivre un plan structuré</li>
+        <li>✅ Tu stagnes depuis plusieurs mois</li>
+      </ul>
+    </div>
+    <div class="profil-bloc">
+      <div class="profil-tag">PAS POUR TOI SI…</div>
+      <ul class="profil-liste">
+        <li>❌ Tu cherches un plan générique à 10€</li>
+        <li>❌ Tu n'as pas de régularité</li>
+        <li>❌ Tu veux des résultats en 2 semaines</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- LE PROCESSUS -->
+<div class="section">
+  <span class="section-tag">Le processus</span>
+  <h2>Comment ça se passe ?</h2>
+  <ul class="processus-liste">
+    <li class="processus-item">
+      <div class="processus-num">1</div>
+      <div class="processus-txt">
+        <strong>Tu remplis le formulaire</strong>
+        <span>Niveau actuel, objectifs, contraintes, semaine type.</span>
+      </div>
+    </li>
+    <li class="processus-item">
+      <div class="processus-num">2</div>
+      <div class="processus-txt">
+        <strong>On fait un appel de 20 min</strong>
+        <span>Pour se parler directement. Si on est alignés, on démarre.</span>
+      </div>
+    </li>
+    <li class="processus-item">
+      <div class="processus-num">3</div>
+      <div class="processus-txt">
+        <strong>Ton premier plan arrive</strong>
+        <span>Dès la semaine suivante, ton plan personnalisé est prêt.</span>
+      </div>
+    </li>
+    <li class="processus-item">
+      <div class="processus-num">4</div>
+      <div class="processus-txt">
+        <strong>Tu progresses, on continue</strong>
+        <span>Appel mensuel + WhatsApp quotidien. Le plan évolue avec toi.</span>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- FAQ -->
+<div class="section">
+  <span class="section-tag">FAQ</span>
+  <h2>Les questions fréquentes.</h2>
+  <div class="faq-liste">
+    <div class="faq-item">
+      <button class="faq-q">Est-ce qu'il y a un engagement minimum ?</button>
+      <div class="faq-r">Non. Tu peux arrêter à tout moment, sans frais.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Je cours 3 à 4 fois par semaine, est-ce suffisant ?</button>
+      <div class="faq-r">Mon programme est conçu pour 5 à 7 séances par semaine. En dessous, la progression sera limitée.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Comment se passe le suivi au quotidien ?</button>
+      <div class="faq-r">Tout passe par WhatsApp. Je réponds sous 24h. Un appel mensuel de 30 min pour le bilan.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Comment payer ?</button>
+      <div class="faq-r">Par carte bancaire chaque mois via un lien sécurisé, après notre appel découverte.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL (rouge) -->
+<div class="cta-final">
+  <h2>Tu mérites un plan fait pour toi.</h2>
+  <p>Si tu en as marre de stagner et que tu es prêt à t'entraîner avec intention, le formulaire prend 3 minutes. Gratuit, sans engagement.</p>
+  <a href="https://docs.google.com/forms/d/1bgpFUURFAHVKRmAQ5pk2x2qj3TSJdJjPpANcdPfSIwU/viewform" target="_blank" class="btn-blanc">→&nbsp;&nbsp;Remplir le formulaire, c'est gratuit</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Arthur Faroux · Coaching running en ligne
+</footer>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
